@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from terrain import CELL, HALF, MAX_HEIGHT, MIN_HEIGHT, N, ground_height, make_level, split
+from terrain import BIOMES, CELL, HALF, N, biome, ground_height, make_level, split
 
 TRAIN, TEST = split()
 
@@ -23,11 +23,10 @@ def test_split_is_disjoint_and_nested():
         split(n_train=1_000_001)
 
 
-def test_both_sets_mix_hills_and_steps():
-    # Steps are flat inside a block, so most neighbouring cells are exactly equal.
-    flat = lambda s: np.mean(np.diff(make_level(s)[0], axis=1) == 0) > 0.5
-    for seeds in (TRAIN[:2], TRAIN, TEST):
-        assert np.mean([flat(s) for s in seeds]) == 0.5
+def test_both_sets_have_every_biome_equally():
+    for seeds in (TRAIN[:4], TRAIN, TEST):
+        names = [biome(s) for s in seeds]
+        assert {names.count(b) for b in BIOMES} == {len(seeds) // 4}
 
 
 def test_heights_start_pad_and_goal():
@@ -35,8 +34,10 @@ def test_heights_start_pad_and_goal():
     for s in TRAIN + TEST:
         h, goal = make_level(s)
         assert h.shape == (N, N) and h.min() == 0
-        assert MIN_HEIGHT <= h.max() <= MAX_HEIGHT
-        pad = h[mid - 6:mid + 7, mid - 6:mid + 7]  # 60 cm square under the creature
+        # Rough, but no step taller than the creature's 12 cm belly clearance.
+        rise = max(np.ptp(h[i:i + 5, j:j + 5]) for i in range(0, N - 4, 2) for j in range(0, N - 4, 2))
+        assert 0.03 < rise < 0.12
+        pad = h[mid - 11:mid + 12, mid - 11:mid + 12]  # 55 cm square under the creature
         assert np.ptp(pad) < 1e-9
         assert np.linalg.norm(goal) == pytest.approx(1.5)
     assert np.linalg.norm(make_level(0, goal_dist=0.4)[1]) == pytest.approx(0.4)

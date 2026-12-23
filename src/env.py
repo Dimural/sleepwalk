@@ -4,50 +4,45 @@ from pathlib import Path
 import mujoco
 import numpy as np
 
-from terrain import HALF, MAX_HEIGHT, N, ground_height, make_level
+from terrain import HALF, N, ground_height, make_level, make_shape
 
 CREATURE = Path(__file__).parent.parent / "assets" / "creature.xml"
 SUBSTEPS = 4          # 5 ms physics, so 50 decisions per second
 MAX_STEPS = 500       # 10 s
 GOAL_RADIUS = 0.20
 STAND_HEIGHT = 0.19
-LOW_RGB, HIGH_RGB = np.array([25, 30, 60]), np.array([235, 200, 160])
 # Ground is sensed on this grid around the torso, metres ahead and to the left.
 AHEAD, LEFT = [g.ravel() for g in np.meshgrid(np.arange(-2, 5) * 0.1, np.arange(-2, 3) * 0.1)]
 
 
-def build_model(heights, goal):
+def build_spec(heights, goal):
     """The creature from creature.xml, with its flat floor replaced by the terrain."""
     spec = mujoco.MjSpec.from_file(str(CREATURE))
     spec.delete(spec.geom("floor"))
     top = heights.max()
     spec.add_hfield(name="terrain", size=[HALF, HALF, top, 0.1], nrow=N, ncol=N,
                     userdata=(heights / top).ravel())
-    # Colour the ground by height, dark low and pale high, or the shape is invisible.
-    shade = (heights / MAX_HEIGHT)[..., None]
-    rgb = np.uint8(LOW_RGB + shade * (HIGH_RGB - LOW_RGB))
-    texture = spec.add_texture(name="heights", type=mujoco.mjtTexture.mjTEXTURE_2D,
-                               width=N, height=N, nchannel=3)
-    texture.data = rgb[::-1].tobytes()  # images start at the top row, +y
-    material = spec.add_material(name="heights")
-    material.textures[mujoco.mjtTextureRole.mjTEXROLE_RGB] = "heights"
     spec.worldbody.add_geom(name="floor", type=mujoco.mjtGeom.mjGEOM_HFIELD,
-                            hfieldname="terrain", material="heights", conaffinity=1, condim=3)
+                            hfieldname="terrain", material="gridmat", conaffinity=1, condim=3)
     # A site is drawn but never collides.
     spec.worldbody.add_site(name="goal", type=mujoco.mjtGeom.mjGEOM_CYLINDER,
-                            pos=[*goal, ground_height(heights, *goal)],
-                            size=[GOAL_RADIUS, 0.15, 0], rgba=[0.3, 0.95, 0.5, 0.45])
-    return spec.compile()
+                            pos=[*goal, ground_height(heights, *goal) + 0.3],
+                            size=[0.012, 0.3, 0], rgba=[0.75, 1, 0.85, 0.8])
+    return spec
 
 
 class Env:
     goal_slice = slice(31, 34)  # goal direction (ahead, left) and distance
 
-    def __init__(self, seed, goal_dist=1.5):
+    def __init__(self, seed, goal_dist=1.5, scenery=False):
         if goal_dist <= GOAL_RADIUS:
             raise ValueError("the goal must start outside the goal radius")
         self.heights, self.goal = make_level(seed, goal_dist)
-        self.model = build_model(self.heights, self.goal)
+        spec = build_spec(self.heights, self.goal)
+        if scenery:  # for the camera only: slow to build and never needed in training
+            from scenery import dress
+            dress(spec, seed, make_shape(seed)[0], self.heights, self.goal, GOAL_RADIUS)
+        self.model = spec.compile()
         self.data = mujoco.MjData(self.model)
 
     def reset(self, rng):

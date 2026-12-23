@@ -3,8 +3,7 @@
   <option timestep="0.005" integrator="implicitfast" gravity="0 0 -9.81"/>
   <default>
     <joint armature="0.1" damping="1" limited="true"/>
-    <geom conaffinity="1" condim="3" density="800" friction="1.2 0.1 0.1"
-          rgba="0.62 0.42 0.72 1" margin="0.005"/>
+    <geom conaffinity="1" condim="3" density="800" friction="1.2 0.1 0.1" margin="0.005"/>
     <motor ctrllimited="true" ctrlrange="-1 1" gear="18"/>
   </default>
 

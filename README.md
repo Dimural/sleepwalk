@@ -29,7 +29,7 @@ python src/render_dream.py --traj data/example_traj.npy
 ```
 
 The video is written to `out/dream_dial.mp4`. To see the terrains, run
-`python src/show_terrains.py`. To run the tests, run `pytest`.
+`python src/show_terrains.py` (about 3 minutes). To run the tests, run `pytest`.
 
 ## Disk use
 

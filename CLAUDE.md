@@ -14,6 +14,7 @@ reasons behind them, so they don't get relitigated or silently reversed.
 | `src/render_dream.py` | Trajectory to video, no physics |
 | `src/terrain.py` | Seed to terrain and goal, train/test split |
 | `src/env.py` | One level as a task: `reset`, `step`, sparse reward, what the agent senses |
+| `src/scenery.py` | How levels look on camera: `Env(seed, scenery=True)` and `Film`. Never affects physics |
 | `src/show_terrains.py` | Image and video of the levels |
 | `tests/` | Run with `.venv/bin/pytest` |
 | `assets/creature.xml` | The MuJoCo body |
@@ -85,7 +86,8 @@ asks the same question on ProcGen. Full breakdown in `docs/paper_notes.md`.
   joints. Fly/rodent/hand models were considered and rejected: overexposed,
   and biological fidelity is irrelevant to the question.
 - **A level is a terrain plus its goal, both fixed by one seed**, so training levels
-  can be memorized. Terrain is hills or steps, not a maze: a maze tests route finding.
+  can be memorized. Terrain comes in four biomes, not a maze: a maze tests route
+  finding. Use training sets of four or more, so every biome is in them.
 - **The agent senses nearby ground heights, never its absolute position.** A blind
   agent could fail on new terrain because it cannot see it, which is not overfitting.
 

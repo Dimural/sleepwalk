@@ -1,4 +1,4 @@
-mujoco>=3.2
+mujoco>=4.2           # scenery.py uses its Filament renderer
 numpy>=1.26
 torch>=2.2            # on Apple Silicon this is the small CPU/MPS wheel, no CUDA
 imageio>=2.34

@@ -14,7 +14,7 @@ def fresh(seed=0, **kw):
     return env
 
 
-@pytest.mark.parametrize("seed", [0, 1])
+@pytest.mark.parametrize("seed", [0, 1, 2, 3])
 def test_physics_surface_matches_the_height_grid(seed):
     env = fresh(seed)
     env.data.qpos[2] = 50  # lift the creature out of the way of the rays
@@ -29,7 +29,7 @@ def test_physics_surface_matches_the_height_grid(seed):
 
 
 def test_creature_stands_after_reset():
-    for seed in (0, 1):
+    for seed in (0, 1, 2, 3):
         env = fresh(seed)
         for _ in range(100):
             env.step(ZERO)
