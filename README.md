@@ -29,7 +29,8 @@ python src/render_dream.py --traj data/example_traj.npy
 ```
 
 The video is written to `out/dream_dial.mp4`. To see the terrains, run
-`python src/show_terrains.py` (about 3 minutes). To run the tests, run `pytest`.
+`python src/show_terrains.py` (about 3 minutes). To train a walker,
+run `python src/train.py` (about 6 minutes). To run the tests, run `pytest`.
 
 ## Disk use
 
@@ -41,6 +42,6 @@ videos, buffers and the venv; keep it that way or the repo will balloon.
 
 ## Status
 
-The creature, the dream render, the weirdness dial and the terrains work. Training, the
+The creature, the dream render, the weirdness dial, the terrains and walking work. The
 world model and the sweep are still to come: see [docs/roadmap.md](docs/roadmap.md).
 Background on prior work is in [docs/paper_notes.md](docs/paper_notes.md).

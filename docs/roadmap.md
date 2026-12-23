@@ -20,7 +20,7 @@ and change the terrains instead of continuing.
 ## Known issues in the imported code
 
 - The example trajectory is a hand-written gait that barely moves (~7 cm in 240
-  steps). M2 replaces it.
+  steps). Replace it with a real walk when M4 draws rollouts.
 - The renderer only makes a grid for exactly four levels; with any other number it
   saves the first level only.
 
