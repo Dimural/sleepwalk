@@ -75,8 +75,8 @@ def test_observation_does_not_reveal_absolute_position():
 def test_goal_direction_follows_heading():
     env = fresh()
     env.data.qpos[3:7] = [np.cos(np.pi / 4), 0, 0, np.sin(np.pi / 4)]  # face +y
-    env.goal = env.data.qpos[:2] + [0, 1.0]
-    assert np.allclose(env.observe()[env.goal_slice], [1, 0, 1], atol=1e-9)
+    env.goal = env.data.qpos[:2] + [-0.5, 1.0]  # 1 m ahead, 0.5 m to its left
+    assert np.allclose(env.observe()[env.goal_slice], [1 / 1.25**0.5, 0.5 / 1.25**0.5, 1.25**0.5])
 
 
 @pytest.mark.parametrize("seeds", split(), ids=["train", "test"])

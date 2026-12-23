@@ -1,7 +1,7 @@
 # Roadmap
 
 The only place status is tracked. Each milestone ends in something you can watch
-or read off a plot. **Now: building M1.** Targets marked (agree) are set with
+or read off a plot. **Now: M1 built, waiting for Dimural to look at it. Next: M2.** Targets marked (agree) are set with
 Dimural when the milestone starts.
 
 | | Milestone | Goal | What you will see | Done when |

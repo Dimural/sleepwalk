@@ -28,11 +28,12 @@ pip install -r requirements.txt
 python src/render_dream.py --traj data/example_traj.npy
 ```
 
-The video is written to `out/dream_dial.mp4`.
+The video is written to `out/dream_dial.mp4`. To see the terrains, run
+`python src/show_terrains.py`. To run the tests, run `pytest`.
 
 ## Disk use
 
-Deps land around **500–700 MB** on Apple Silicon (torch there is the arm64
+Deps land around **930 MB** on Apple Silicon (torch there is the arm64
 CPU/MPS wheel with no CUDA payload). Keep this repo **out of iCloud-synced
 folders** — `~/Desktop` and `~/Documents` sync by default if iCloud Drive is
 on. Put it in `~/dev/` instead. `.gitignore` already excludes checkpoints,
@@ -40,6 +41,6 @@ videos, buffers and the venv; keep it that way or the repo will balloon.
 
 ## Status
 
-The creature, the dream render and the weirdness dial work. Terrains, training, the
+The creature, the dream render, the weirdness dial and the terrains work. Training, the
 world model and the sweep are still to come: see [docs/roadmap.md](docs/roadmap.md).
 Background on prior work is in [docs/paper_notes.md](docs/paper_notes.md).

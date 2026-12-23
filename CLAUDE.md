@@ -12,6 +12,10 @@ reasons behind them, so they don't get relitigated or silently reversed.
 | `docs/paper_notes.md` | Prior work and what it leaves open |
 | `src/dream.py` | The weirdness dial |
 | `src/render_dream.py` | Trajectory to video, no physics |
+| `src/terrain.py` | Seed to terrain and goal, train/test split |
+| `src/env.py` | One level as a task: `reset`, `step`, sparse reward, what the agent senses |
+| `src/show_terrains.py` | Image and video of the levels |
+| `tests/` | Run with `.venv/bin/pytest` |
 | `assets/creature.xml` | The MuJoCo body |
 | `data/` | Small committed inputs. `*.npy` is ignored, so use `git add -f` |
 | `out/`, `runs/`, `checkpoints/` | Generated, never committed |
@@ -107,7 +111,7 @@ This is why weirdness is visible rather than just a number. See `src/render_drea
 ## Environment
 
 - macOS Apple Silicon: `pip install torch` gets the arm64 wheel, no CUDA. Deps
-  total ~500–600 MB.
+  total ~930 MB.
 - Keep this repo **out of iCloud-synced folders** (`~/Desktop`, `~/Documents`).
 - `.gitignore` excludes venv, checkpoints, videos, buffers. Keep it that way.
 
