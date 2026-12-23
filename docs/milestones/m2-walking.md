@@ -1,6 +1,6 @@
 # M2 It walks
 
-**Status: building.**
+**Status: done.**
 
 ## Major goals
 
@@ -10,7 +10,8 @@
 
 ## What you will see
 
-- `out/walk.mp4`: a trained creature beside a random one, on each biome.
+- `out/walk.mp4`: a trained creature beside a random one, on each biome
+  (`src/show_walk.py`, about 12 minutes to draw).
 - `out/training.png`: success rate during training, one line per run.
 
 ## Spec
@@ -29,11 +30,30 @@
 ## Plan
 
 - [x] `VecEnv`, checked against `Env`
-- [ ] `src/ppo.py` and `src/train.py`, with a test on a tiny problem
-- [ ] Train, tune if needed, then 3 runs with different random seeds
-- [ ] Video and plot
+- [x] `src/ppo.py` and `src/train.py`, with a test on a tiny problem
+- [x] 3 runs with different random seeds
+- [x] Video and plot
 
 ## Done when
 
 - At least 80% success at 1.5 m on the training levels, in each of 3 runs.
 - A random policy scores far lower on the same test.
+
+## Results
+
+8 training levels, 8 million decisions, 9,760 gradient updates per run. Scored on 512
+fresh attempts on training levels and 1,000 on the 100 unseen levels.
+
+| Run | Training levels | Unseen levels | Minutes (M3 Mac) |
+|---|---|---|---|
+| 0 | 97.5% | 87.9% | 6.0 |
+| 1 | 83.4% | 64.6% | 7.9 |
+| 2 | 99.8% | 89.1% | 5.5 |
+| Random movement | 0% | 0% | |
+
+- **Run 1 only just passed.** It started learning late and was still improving when it
+  stopped. M3 should train longer, so slow starters do not blur the comparison.
+- In runs 0 and 2 the unseen score peaked mid-run and then slipped while the training
+  score held. That is what overfitting looks like, but two runs do not prove it.
+- A new level changes both the ground and the goal's direction. M3 should check how much
+  of the gap comes from each.

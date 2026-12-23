@@ -13,8 +13,11 @@ reasons behind them, so they don't get relitigated or silently reversed.
 | `src/dream.py` | The weirdness dial |
 | `src/render_dream.py` | Trajectory to video, no physics |
 | `src/terrain.py` | Seed to terrain and goal, train/test split |
-| `src/env.py` | One level as a task: `reset`, `step`, sparse reward, what the agent senses |
+| `src/env.py` | One level as a task (`Env`), and many at once for training (`VecEnv`) |
 | `src/scenery.py` | How levels look on camera: `Env(seed, scenery=True)` and `Film`. Never affects physics |
+| `src/ppo.py` | The learner. Counts its gradient updates |
+| `src/train.py` | Trains a walker into `runs/`, and `Exam`, the success-rate test |
+| `src/show_walk.py` | Video and chart of trained walkers |
 | `src/show_terrains.py` | Image and video of the levels |
 | `tests/` | Run with `.venv/bin/pytest` |
 | `assets/creature.xml` | The MuJoCo body |

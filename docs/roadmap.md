@@ -1,14 +1,14 @@
 # Roadmap
 
 The only place status is tracked. Each milestone ends in something you can watch
-or read off a plot. **Now: M2.** Targets marked (agree) are set with
+or read off a plot. **Now: M2 done, M3 next.** Targets marked (agree) are set with
 Dimural when the milestone starts.
 
 | | Milestone | Goal | What you will see | Done when |
 |---|---|---|---|---|
 | ✅ | **M0 Foundation** | Creature, dream dial, physics-free render | `out/dream_dial.mp4`, four levels side by side | Renders from `data/example_traj.npy` |
 | ✅ | **[M1 Terrains](milestones/m1-terrains.md)** | Seeded terrain generator, train/test split, goal-reaching task | Image sheet of train vs test terrains; video of the creature on one | Same seed gives same terrain; no terrain in both sets; creature settles without the physics blowing up |
-| ⬜ | **[M2 It walks](milestones/m2-walking.md)** | Policy reaches goals on the training terrains, sparse reward | Video of a trained run next to a random one | At least 80% success at 1.5 m on the training levels, in each of 3 runs |
+| ✅ | **[M2 It walks](milestones/m2-walking.md)** | Policy reaches goals on the training terrains, sparse reward | Video of a trained run next to a random one | At least 80% success at 1.5 m on the training levels, in each of 3 runs |
 | ⬜ | **M3 The gap exists** | Show the agent overfits before trying to fix it | Plot: train vs held-out reward by number of training terrains | Gap is larger than the spread between seeds |
 | ⬜ | **M4 World model** | Predict qpos/qvel well enough to imagine rollouts | Video: real rollout beside the predicted one | Beats a "nothing changes" predictor over the dream length (agree) |
 | ⬜ | **M5 Sleep phase** | Train on dreams, every condition on the same update budget | Video of dreams from the trained agent | One run per condition finishes; a test asserts equal total updates |
@@ -41,8 +41,6 @@ Settle each before the milestone named. Recommendation first.
    policy also needs velocities, actions and rewards, and these must stay consistent
    with an altered pose. Recommend: alter states during the world-model rollout, then
    let the model predict what follows.
-4. **Sparse reward may never be found (before M2).** Eleven joints and a far goal can
-   mean zero reward forever. Recommend: start with goals very close and move them
-   out. The reward stays sparse.
-5. **Compute (before M3).** Eight conditions times five seeds is 40 full runs.
-   Recommend: time one run in M2, then choose between the Mac and a rented machine.
+4. **Compute (before M3).** Eight conditions times five seeds is 40 full runs. One M2 run
+   takes 6 to 8 minutes on the Mac, so roughly 5 hours before any dreaming is added.
+   Recommend: stay on the Mac.
