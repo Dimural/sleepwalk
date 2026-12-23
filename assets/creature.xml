@@ -1,0 +1,102 @@
+<mujoco model="vessel">
+  <compiler angle="degree" coordinate="local" inertiafromgeom="true"/>
+  <option timestep="0.005" integrator="implicitfast" gravity="0 0 -9.81"/>
+  <default>
+    <joint armature="0.1" damping="1" limited="true"/>
+    <geom conaffinity="1" condim="3" density="800" friction="1.2 0.1 0.1"
+          rgba="0.62 0.42 0.72 1" margin="0.005"/>
+    <motor ctrllimited="true" ctrlrange="-1 1" gear="18"/>
+  </default>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.08 0.09 0.13" rgb2="0.02 0.02 0.04"
+             width="256" height="256"/>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.16 0.17 0.22" rgb2="0.11 0.12 0.16"
+             width="300" height="300"/>
+    <material name="gridmat" texture="grid" texrepeat="6 6" reflectance="0.08"/>
+    <material name="shell" rgba="0.62 0.42 0.72 1" specular="0.5" shininess="0.4"/>
+    <material name="limb"  rgba="0.45 0.30 0.58 1" specular="0.4" shininess="0.3"/>
+    <material name="eye"   rgba="0.95 0.85 0.35 1" specular="0.9" shininess="0.9"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 0 4" dir="0 0 -1" directional="true" diffuse="0.9 0.9 0.95" specular="0.2 0.2 0.2"/>
+    <light pos="1.5 -1.5 2.5" dir="-0.5 0.5 -1" diffuse="0.85 0.75 1.0" specular="0.5 0.5 0.5"/>
+    <light pos="-2 2 2" dir="0.6 -0.6 -1" diffuse="0.45 0.5 0.7"/>
+    <geom name="floor" type="plane" size="20 20 0.1" material="gridmat" conaffinity="1" condim="3"/>
+
+    <body name="torso" pos="0 0 0.18">
+      <freejoint name="root"/>
+      <camera name="track" mode="trackcom" pos="0 -1.15 0.55" xyaxes="1 0 0 0 0.42 0.91"/>
+      <camera name="side"  mode="trackcom" pos="0 -0.95 0.18" xyaxes="1 0 0 0 0.12 0.99"/>
+      <geom name="core"  type="capsule" fromto="-0.13 0 0  0.13 0 0" size="0.055" material="shell"/>
+      <geom name="hump"  type="ellipsoid" pos="-0.02 0 0.035" size="0.10 0.055 0.04" material="shell"/>
+      <!-- head -->
+      <body name="head" pos="0.17 0 0.01">
+        <joint name="neck" axis="0 0 1" range="-40 40" damping="1.5"/>
+        <geom name="skull" type="ellipsoid" size="0.055 0.042 0.034" material="shell"/>
+        <geom name="eyeL" type="sphere" size="0.012" pos="0.03 0.026 0.018" material="eye"/>
+        <geom name="eyeR" type="sphere" size="0.012" pos="0.03 -0.026 0.018" material="eye"/>
+      </body>
+      <!-- tail -->
+      <body name="tail1" pos="-0.15 0 0">
+        <joint name="tail1" axis="0 0 1" range="-50 50"/>
+        <geom name="t1" type="capsule" fromto="0 0 0 -0.11 0 0" size="0.032" material="limb"/>
+        <body name="tail2" pos="-0.11 0 0">
+          <joint name="tail2" axis="0 0 1" range="-55 55"/>
+          <geom name="t2" type="capsule" fromto="0 0 0 -0.10 0 0" size="0.022" material="limb"/>
+        </body>
+      </body>
+      <body name="fl_femur" pos="0.1 0.055 -0.01">
+        <joint name="fl_hip" axis="0 0 1" range="-45 45"/>
+        <geom name="fl_f" type="capsule" fromto="0 0 0  0 0.085 -0.035" size="0.021" material="limb"/>
+        <body name="fl_tibia" pos="0 0.085 -0.035">
+          <joint name="fl_knee" axis="1 0 0" range="-70 25"/>
+          <geom name="fl_t" type="capsule" fromto="0 0 0  0 0.03 -0.105" size="0.016" material="limb"/>
+          <geom name="fl_foot" type="sphere" pos="0 0.03 -0.105" size="0.022" material="limb" friction="1.6 0.1 0.1"/>
+        </body>
+      </body>
+      <body name="fr_femur" pos="0.1 -0.055 -0.01">
+        <joint name="fr_hip" axis="0 0 1" range="-45 45"/>
+        <geom name="fr_f" type="capsule" fromto="0 0 0  0 -0.085 -0.035" size="0.021" material="limb"/>
+        <body name="fr_tibia" pos="0 -0.085 -0.035">
+          <joint name="fr_knee" axis="1 0 0" range="-70 25"/>
+          <geom name="fr_t" type="capsule" fromto="0 0 0  0 -0.03 -0.105" size="0.016" material="limb"/>
+          <geom name="fr_foot" type="sphere" pos="0 -0.03 -0.105" size="0.022" material="limb" friction="1.6 0.1 0.1"/>
+        </body>
+      </body>
+      <body name="hl_femur" pos="-0.09 0.055 -0.01">
+        <joint name="hl_hip" axis="0 0 1" range="-45 45"/>
+        <geom name="hl_f" type="capsule" fromto="0 0 0  0 0.085 -0.035" size="0.021" material="limb"/>
+        <body name="hl_tibia" pos="0 0.085 -0.035">
+          <joint name="hl_knee" axis="1 0 0" range="-70 25"/>
+          <geom name="hl_t" type="capsule" fromto="0 0 0  0 0.03 -0.105" size="0.016" material="limb"/>
+          <geom name="hl_foot" type="sphere" pos="0 0.03 -0.105" size="0.022" material="limb" friction="1.6 0.1 0.1"/>
+        </body>
+      </body>
+      <body name="hr_femur" pos="-0.09 -0.055 -0.01">
+        <joint name="hr_hip" axis="0 0 1" range="-45 45"/>
+        <geom name="hr_f" type="capsule" fromto="0 0 0  0 -0.085 -0.035" size="0.021" material="limb"/>
+        <body name="hr_tibia" pos="0 -0.085 -0.035">
+          <joint name="hr_knee" axis="1 0 0" range="-70 25"/>
+          <geom name="hr_t" type="capsule" fromto="0 0 0  0 -0.03 -0.105" size="0.016" material="limb"/>
+          <geom name="hr_foot" type="sphere" pos="0 -0.03 -0.105" size="0.022" material="limb" friction="1.6 0.1 0.1"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <motor name="m_neck"    joint="neck"    gear="8"/>
+    <motor name="m_tail1"   joint="tail1"   gear="10"/>
+    <motor name="m_tail2"   joint="tail2"   gear="8"/>
+    <motor name="m_fl_hip"  joint="fl_hip"/>
+    <motor name="m_fl_knee" joint="fl_knee"/>
+    <motor name="m_fr_hip"  joint="fr_hip"/>
+    <motor name="m_fr_knee" joint="fr_knee"/>
+    <motor name="m_hl_hip"  joint="hl_hip"/>
+    <motor name="m_hl_knee" joint="hl_knee"/>
+    <motor name="m_hr_hip"  joint="hr_hip"/>
+    <motor name="m_hr_knee" joint="hr_knee"/>
+  </actuator>
+</mujoco>

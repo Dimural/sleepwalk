@@ -1,0 +1,21 @@
+# --- the things that will eat your disk ---
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# run artifacts: regenerate these, never commit them
+out/
+runs/
+checkpoints/
+*.mp4
+*.gif
+*.png
+*.npz
+*.npy
+*.pt
+*.ckpt
+wandb/
+
+# macOS
+.DS_Store
