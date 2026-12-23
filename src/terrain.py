@@ -152,8 +152,9 @@ def make_level(seed, goal_dist=1.5):
     return height(*np.meshgrid(axis, axis)), goal_dist * np.array([np.cos(angle), np.sin(angle)])
 
 
-def ground_height(heights, x, y):
-    """Height at the nearest grid point. Points outside the arena read its edge."""
+def ground_height(heights, x, y, level=()):
+    """Height at the nearest grid point. Points outside the arena read its edge.
+    With a stack of terrains, `level` picks one for each point."""
     col = np.clip(np.rint((np.asarray(x) + HALF) / CELL), 0, N - 1).astype(int)
     row = np.clip(np.rint((np.asarray(y) + HALF) / CELL), 0, N - 1).astype(int)
-    return heights[row, col]
+    return heights[(*level, row, col)]

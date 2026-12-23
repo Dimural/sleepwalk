@@ -1,6 +1,6 @@
 # M1 Terrains
 
-**Status: built and tested. Dimural still to look at the image and video.**
+**Status: done.** Dimural chose to keep all four biomes for variety.
 To regenerate them: `python src/show_terrains.py`
 
 ## Major goals

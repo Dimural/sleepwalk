@@ -2,7 +2,7 @@ import mujoco
 import numpy as np
 import pytest
 
-from env import GOAL_RADIUS, MAX_STEPS, Env
+from env import GOAL_RADIUS, MAX_STEPS, Env, VecEnv
 from terrain import HALF, ground_height, split
 
 ZERO = np.zeros(11)
@@ -89,3 +89,27 @@ def test_30s_of_random_movement_has_no_physics_errors(seeds):
                 obs, *_ = env.step(rng.uniform(-1, 1, 11))
                 assert np.isfinite(obs).all() and abs(obs).max() < 200
             assert sum(w.number for w in env.data.warning) == 0
+
+
+def test_many_at_once_matches_one_at_a_time():
+    vec = VecEnv([0, 1, 2, 3], 8, np.random.default_rng(5))
+    start = vec.state.copy()
+    singles = [Env(i % 4) for i in range(8)]
+    for i, env in enumerate(singles):
+        env.reset(np.random.default_rng(0))
+        env.data.qpos[:], env.data.qvel[:] = start[i, 1:19], start[i, 19:36]
+    rng = np.random.default_rng(6)
+    for t in range(MAX_STEPS):
+        actions = rng.uniform(-1, 1, (8, 11))
+        _, reward, terminated, truncated, last = vec.step(actions)
+        for i, env in enumerate(singles):
+            obs, r, term, trunc = env.step(actions[i])
+            assert np.allclose(obs, last[i], rtol=0, atol=1e-12)  # rounding differs in batches
+            if not (term or trunc):
+                assert np.array_equal(env.data.qpos, vec.q[i])  # the motion must not
+            assert (r, term, trunc) == (reward[i], terminated[i], truncated[i])
+        if terminated.any() or truncated.any():
+            break
+    assert t > 100
+    if t == MAX_STEPS - 1:
+        assert truncated.all() and (vec.steps == 0).all()
