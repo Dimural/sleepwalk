@@ -1,13 +1,13 @@
 # Roadmap
 
 The only place status is tracked. Each milestone ends in something you can watch
-or read off a plot. **Now: M1 not started.** Targets marked (agree) are set with
+or read off a plot. **Now: M1 spec in review.** Targets marked (agree) are set with
 Dimural when the milestone starts.
 
 | | Milestone | Goal | What you will see | Done when |
 |---|---|---|---|---|
 | ✅ | **M0 Foundation** | Creature, dream dial, physics-free render | `out/dream_dial.mp4`, four levels side by side | Renders from `data/example_traj.npy` |
-| ⬜ | **M1 Terrains** | Seeded terrain generator, train/test split, goal-reaching task | Image sheet of train vs test terrains; video of the creature on one | Same seed gives same terrain; no terrain in both sets; creature settles without the physics blowing up |
+| ⬜ | **[M1 Terrains](milestones/m1-terrains.md)** | Seeded terrain generator, train/test split, goal-reaching task | Image sheet of train vs test terrains; video of the creature on one | Same seed gives same terrain; no terrain in both sets; creature settles without the physics blowing up |
 | ⬜ | **M2 It walks** | Policy reaches goals on the training terrains, sparse reward | Video of a trained run next to a random one | Success rate over target (agree) on every seed |
 | ⬜ | **M3 The gap exists** | Show the agent overfits before trying to fix it | Plot: train vs held-out reward by number of training terrains | Gap is larger than the spread between seeds |
 | ⬜ | **M4 World model** | Predict qpos/qvel well enough to imagine rollouts | Video: real rollout beside the predicted one | Beats a "nothing changes" predictor over the dream length (agree) |
