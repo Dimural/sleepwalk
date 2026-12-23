@@ -1,8 +1,9 @@
 """Pose the creature directly from a trajectory and render. No physics step:
 mj_forward resolves kinematics only, so impossible configurations are shown
 exactly as the model predicted them."""
-import os, argparse
-os.environ.setdefault("MUJOCO_GL", "egl")  # macOS: unset this, the default works
+import os, sys, argparse
+if sys.platform == "linux":
+    os.environ.setdefault("MUJOCO_GL", "egl")  # headless; other platforms use their default
 import mujoco, numpy as np, imageio
 from dream import dream
 

@@ -28,9 +28,7 @@ pip install -r requirements.txt
 python src/render_dream.py --traj data/example_traj.npy
 ```
 
-On macOS, put `MUJOCO_GL=glfw` in front of the last command. The script defaults
-to `egl`, which is Linux-headless only and crashes on a Mac. The video is written
-to `out/dream_dial.mp4`.
+The video is written to `out/dream_dial.mp4`.
 
 ## Disk use
 

@@ -1,6 +1,6 @@
 # M1 Terrains
 
-**Status: draft, waiting for Dimural's review. No code yet.**
+**Status: approved, building.**
 
 ## Major goals
 
@@ -18,7 +18,7 @@
 
 | | Idea | Trade-off |
 |---|---|---|
-| **A (recommended)** | One height grid per terrain, holding either smooth hills or blocky steps | One code path, two visibly different looks, `creature.xml` stays unchanged. No overhangs or walls |
+| **A (chosen)** | One height grid per terrain, holding either smooth hills or blocky steps | One code path, two visibly different looks, `creature.xml` stays unchanged. No overhangs or walls |
 | B | Build from separate boxes | Sharper edges and walls, but slower with many boxes and more code |
 | C | Flat maze with obstacles | Tests route finding more than body control, which is closer to ProcGen |
 
@@ -47,7 +47,7 @@ it cannot see it. That would look like overfitting, and no dream could fix it.
 
 ## Plan
 
-- [ ] Fix the macOS crash in `render_dream.py`
+- [x] Fix the macOS crash in `render_dream.py`
 - [ ] `src/terrain.py`: seed to height grid and goal, plus the split
 - [ ] `src/env.py`: load the creature onto a terrain; `reset`, `step`, sparse reward
 - [ ] `src/show_terrains.py`: the image and the video

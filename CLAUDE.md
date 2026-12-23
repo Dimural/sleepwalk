@@ -20,9 +20,9 @@ reasons behind them, so they don't get relitigated or silently reversed.
 
 - **One milestone at a time.** Before coding, write its file in `docs/milestones/`:
   major goals in a few bullets, short spec, plan as a checklist, how we will know it
-  is done. Aim for about a page.
+  is done. Aim for about a page. Specs do not need approval before building.
 - **Every milestone ends in something visible**: a video, a plot, or a command
-  Dimural can run. Show it and get a go-ahead before starting the next.
+  Dimural can run. Show it when the milestone is finished.
 - **Decide together.** Bring real choices to Dimural with a recommendation and the
   reason. Settled ones go under "Decisions already made" below.
 - **Test thoroughly.** New logic gets a test. Run the tests and the real command
@@ -80,6 +80,10 @@ asks the same question on ProcGen. Full breakdown in `docs/paper_notes.md`.
 - **Original creature, not a published body.** `assets/creature.xml`, 11 actuated
   joints. Fly/rodent/hand models were considered and rejected: overexposed,
   and biological fidelity is irrelevant to the question.
+- **A level is a terrain plus its goal, both fixed by one seed**, so training levels
+  can be memorized. Terrain is hills or steps, not a maze: a maze tests route finding.
+- **The agent senses nearby ground heights, never its absolute position.** A blind
+  agent could fail on new terrain because it cannot see it, which is not overfitting.
 
 ## The render trick (core to the demo)
 
@@ -104,8 +108,6 @@ This is why weirdness is visible rather than just a number. See `src/render_drea
 
 - macOS Apple Silicon: `pip install torch` gets the arm64 wheel, no CUDA. Deps
   total ~500–600 MB.
-- `src/render_dream.py` defaults to `MUJOCO_GL=egl` for Linux headless, which
-  crashes on macOS. Run it with `MUJOCO_GL=glfw` there.
 - Keep this repo **out of iCloud-synced folders** (`~/Desktop`, `~/Documents`).
 - `.gitignore` excludes venv, checkpoints, videos, buffers. Keep it that way.
 

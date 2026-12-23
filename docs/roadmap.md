@@ -1,7 +1,7 @@
 # Roadmap
 
 The only place status is tracked. Each milestone ends in something you can watch
-or read off a plot. **Now: M1 spec in review.** Targets marked (agree) are set with
+or read off a plot. **Now: building M1.** Targets marked (agree) are set with
 Dimural when the milestone starts.
 
 | | Milestone | Goal | What you will see | Done when |
@@ -19,7 +19,6 @@ and change the terrains instead of continuing.
 
 ## Known issues in the imported code
 
-- `render_dream.py` crashes on macOS unless run with `MUJOCO_GL=glfw`. Fix at the start of M1.
 - The example trajectory is a hand-written gait that barely moves (~7 cm in 240
   steps). M2 replaces it.
 - The renderer only makes a grid for exactly four levels; with any other number it
