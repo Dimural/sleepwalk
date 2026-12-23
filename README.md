@@ -28,8 +28,9 @@ pip install -r requirements.txt
 python src/render_dream.py --traj data/example_traj.npy
 ```
 
-On macOS, delete or ignore the `MUJOCO_GL=egl` line in `render_dream.py` —
-that is Linux-headless only and the default backend works natively.
+On macOS, put `MUJOCO_GL=glfw` in front of the last command. The script defaults
+to `egl`, which is Linux-headless only and crashes on a Mac. The video is written
+to `out/dream_dial.mp4`.
 
 ## Disk use
 
@@ -41,10 +42,6 @@ videos, buffers and the venv; keep it that way or the repo will balloon.
 
 ## Status
 
-- [x] Creature model, renders headless
-- [x] Dream render proven: pose from trajectory, `mj_forward` only, no physics
-- [x] Weirdness dial (`src/dream.py`)
-- [ ] Terrain generator + train/test split
-- [ ] Policy training (sparse reward — see notes/paper_notes.md for why)
-- [ ] World model
-- [ ] Sleep phase + the sweep
+The creature, the dream render and the weirdness dial work. Terrains, training, the
+world model and the sweep are still to come: see [docs/roadmap.md](docs/roadmap.md).
+Background on prior work is in [docs/paper_notes.md](docs/paper_notes.md).

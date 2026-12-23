@@ -3,6 +3,36 @@
 Read this before doing anything. It carries decisions already made and the
 reasons behind them, so they don't get relitigated or silently reversed.
 
+## Where things are
+
+| Path | What it holds |
+|---|---|
+| `docs/roadmap.md` | **Start here.** Milestones, status, known issues, open decisions |
+| `docs/milestones/` | One file per milestone, e.g. `m1-terrains.md`. Created when it starts |
+| `docs/paper_notes.md` | Prior work and what it leaves open |
+| `src/dream.py` | The weirdness dial |
+| `src/render_dream.py` | Trajectory to video, no physics |
+| `assets/creature.xml` | The MuJoCo body |
+| `data/` | Small committed inputs. `*.npy` is ignored, so use `git add -f` |
+| `out/`, `runs/`, `checkpoints/` | Generated, never committed |
+
+## How we work
+
+- **One milestone at a time.** Before coding, write its file in `docs/milestones/`:
+  major goals in a few bullets, short spec, plan as a checklist, how we will know it
+  is done. Aim for about a page.
+- **Every milestone ends in something visible**: a video, a plot, or a command
+  Dimural can run. Show it and get a go-ahead before starting the next.
+- **Decide together.** Bring real choices to Dimural with a recommendation and the
+  reason. Settled ones go under "Decisions already made" below.
+- **Test thoroughly.** New logic gets a test. Run the tests and the real command
+  before calling anything done, and report failures as they are.
+- **Commit often**, in small working steps.
+- **Keep docs current in the same commit as the change.** Status lives only in the
+  roadmap. Trim what is out of date.
+- **Subagents sparingly**, because they burn tokens. Any that edit files each get
+  their own git worktree.
+
 ## The question
 
 Does an offline "dream" phase reduce overfitting in an RL agent — and does the
@@ -20,7 +50,7 @@ is the source of the hypothesis, nothing more.
 ## Prior work and why this isn't a replication
 
 Franceschelli (2024), "Do Agents Dream of Electric Sheep?" (arXiv 2403.07979)
-asks the same question on ProcGen. Full breakdown in `notes/paper_notes.md`.
+asks the same question on ProcGen. Full breakdown in `docs/paper_notes.md`.
 **Read that file before designing experiments.** Four things it leaves open:
 
 1. **Their own ablation undercuts them.** Random dream *starting states* with no
@@ -70,27 +100,12 @@ This is why weirdness is visible rather than just a number. See `src/render_drea
 - **Framing.** We render a learned model's predictions. Never describe the agent
   as experiencing a dream in writing, commits, or the README.
 
-## Status
-
-- [x] Creature model, renders headless (EGL on Linux; default backend on macOS)
-- [x] Dream render proven — `out/dream_dial.mp4` shows the dial working
-- [x] Weirdness dial — `src/dream.py`, four joint-space augmentations
-- [ ] Terrain generator + train/test split
-- [ ] Policy training (sparse reward)
-- [ ] World model
-- [ ] Sleep phase + the sweep
-- [ ] Analysis: generalization gap vs weirdness, looking for a U-curve
-
-Known gap: the current example trajectory is a hand-written sine gait that
-doesn't actually walk (~9 cm in 260 steps). The dial demo will look far better
-once a trained policy supplies a competent gait. Mechanism is proven; demo isn't.
-
 ## Environment
 
 - macOS Apple Silicon: `pip install torch` gets the arm64 wheel, no CUDA. Deps
   total ~500–600 MB.
-- `src/render_dream.py` sets `MUJOCO_GL=egl` for Linux headless. On macOS that
-  line is unnecessary — remove or ignore it.
+- `src/render_dream.py` defaults to `MUJOCO_GL=egl` for Linux headless, which
+  crashes on macOS. Run it with `MUJOCO_GL=glfw` there.
 - Keep this repo **out of iCloud-synced folders** (`~/Desktop`, `~/Documents`).
 - `.gitignore` excludes venv, checkpoints, videos, buffers. Keep it that way.
 
