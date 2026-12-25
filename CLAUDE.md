@@ -17,6 +17,8 @@ reasons behind them, so they don't get relitigated or silently reversed.
 | `src/scenery.py` | How levels look on camera: `Env(seed, scenery=True)` and `Film`. Never affects physics |
 | `src/ppo.py` | The learner. Counts its gradient updates |
 | `src/train.py` | Trains a walker into `runs/`, and `Exam`, the success-rate test |
+| `src/world.py`, `src/train_world.py` | World model: predicts the next body state |
+| `src/show_gap.py`, `src/show_world.py` | M3 scores and plot; real beside imagined video |
 | `src/show_walk.py` | Video and chart of trained walkers |
 | `src/show_terrains.py` | Image and video of the levels |
 | `tests/` | Run with `.venv/bin/pytest` |

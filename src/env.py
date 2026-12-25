@@ -140,6 +140,7 @@ class VecEnv:
         terminated = reached | (abs(xy).max(1) > HALF)
         truncated = (self.steps >= MAX_STEPS) & ~terminated
         last = self.observe()
+        self.last_state = self.state.copy()  # where each creature got to, before any restart
         done = terminated | truncated
         if done.any():
             self.reset(done)
