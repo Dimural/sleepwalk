@@ -6,8 +6,7 @@ import mujoco
 import numpy as np
 
 from env import Env
-from render_dream import grid
-from scenery import Film
+from scenery import Film, grid
 from terrain import split
 
 

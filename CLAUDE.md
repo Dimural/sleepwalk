@@ -10,8 +10,9 @@ reasons behind them, so they don't get relitigated or silently reversed.
 | `docs/roadmap.md` | **Start here.** Milestones, status, known issues, open decisions |
 | `docs/milestones/` | One file per milestone, e.g. `m1-terrains.md`. Created when it starts |
 | `docs/paper_notes.md` | Prior work and what it leaves open |
-| `src/dream.py` | The weirdness dial |
-| `src/render_dream.py` | Trajectory to video, no physics |
+| `src/dream.py` | Dreams and the weirdness dial |
+| `src/sleep.py` | A night for a trained walker, in any condition |
+| `src/show_dream.py` | Video of dreams at four dial settings, no physics |
 | `src/terrain.py` | Seed to terrain and goal, train/test split |
 | `src/env.py` | One level as a task (`Env`), and many at once for training (`VecEnv`) |
 | `src/scenery.py` | How levels look on camera: `Env(seed, scenery=True)` and `Film`. Never affects physics |
@@ -23,7 +24,6 @@ reasons behind them, so they don't get relitigated or silently reversed.
 | `src/show_terrains.py` | Image and video of the levels |
 | `tests/` | Run with `.venv/bin/pytest` |
 | `assets/creature.xml` | The MuJoCo body |
-| `data/` | Small committed inputs. `*.npy` is ignored, so use `git add -f` |
 | `out/`, `runs/`, `checkpoints/` | Generated, never committed |
 
 ## How we work
@@ -93,6 +93,8 @@ asks the same question on ProcGen. Full breakdown in `docs/paper_notes.md`.
 - **A level is a terrain plus its goal, both fixed by one seed**, so training levels
   can be memorized. Terrain comes in four biomes, not a maze: a maze tests route
   finding. Use training sets of four or more, so every biome is in them.
+- **Everything a night compares starts from the same walker and makes the same number of
+  updates.** The controls are staying awake, plain replay and random starts.
 - **The agent senses nearby ground heights, never its absolute position.** A blind
   agent could fail on new terrain because it cannot see it, which is not overfitting.
 
@@ -101,7 +103,7 @@ asks the same question on ProcGen. Full breakdown in `docs/paper_notes.md`.
 Set `d.qpos` from a dreamed trajectory, call `mujoco.mj_forward` — **never
 `mj_step`** — and render. That resolves kinematics without physics, so the body
 is posed exactly as the model predicted, impossible configurations included.
-This is why weirdness is visible rather than just a number. See `src/render_dream.py`.
+This is why weirdness is visible rather than just a number. See `src/show_dream.py`.
 
 ## Traps that will invalidate results
 
@@ -124,8 +126,8 @@ This is why weirdness is visible rather than just a number. See `src/render_drea
 
 ## Conventions
 
-- Dream augmentations go in `src/dream.py` and take `(trajectory, w, rng)`,
-  with `w=0` returning faithful replay unchanged. Keep that invariant — it's the
-  control condition.
-- Trajectories are `(T, nq)` arrays of qpos. Root position `[0:3]`,
+- Weird events go in `src/dream.py`, take `(q, v, rng, memory)` and return the changed
+  state. `w` sets only how often they happen, and `w=0` must stay faithful replay. Keep
+  that invariant — it's the control condition.
+- `q` is an `(n, 18)` array of qpos, `v` an `(n, 17)` array of qvel. Root position `[0:3]`,
   quaternion `[3:7]`, hinges `[7:]`.

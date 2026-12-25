@@ -25,10 +25,11 @@ agent in continuous control.
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-python src/render_dream.py --traj data/example_traj.npy
+python src/train.py --name walker            # 6 minutes: learn to walk
+python src/show_dream.py runs/walker         # its dreams at four levels of weirdness
 ```
 
-The video is written to `out/dream_dial.mp4`. To see the terrains, run
+The video is written to `out/dreams.mp4`. To see the terrains, run
 `python src/show_terrains.py` (about 3 minutes). To train a walker,
 run `python src/train.py` (about 6 minutes). To run the tests, run `pytest`.
 

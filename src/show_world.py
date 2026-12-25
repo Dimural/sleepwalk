@@ -13,8 +13,7 @@ import numpy as np
 import torch
 
 from env import Env
-from render_dream import grid
-from scenery import Film
+from scenery import Film, grid
 from show_terrains import camera
 from show_walk import load
 from world import WorldModel

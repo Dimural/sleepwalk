@@ -12,8 +12,7 @@ import torch
 
 from env import Env
 from ppo import Policy
-from render_dream import grid
-from scenery import Film
+from scenery import Film, grid
 from show_terrains import camera
 
 

@@ -228,3 +228,8 @@ class Film:
         eye = mujoco.mjv_averageCamera(*self.camera_scene.camera)
         self.renderer.render([View("level", "frame", camera=eye)])
         return self.buffer.copy()
+
+
+def grid(strips):
+    """Four videos in one, two by two."""
+    return [np.vstack([np.hstack(f[:2]), np.hstack(f[2:])]) for f in zip(*strips, strict=True)]
