@@ -1,7 +1,7 @@
 # Roadmap
 
 The only place status is tracked. Each milestone ends in something you can watch
-or read off a plot. **Now: M6 is running.** Targets marked (agree) are set with
+or read off a plot. **Now: M6 is paused half-way; its page says how to resume.** Targets marked (agree) are set with
 Dimural when the milestone starts.
 
 | | Milestone | Goal | What you will see | Done when |
