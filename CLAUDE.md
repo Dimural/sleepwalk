@@ -7,11 +7,12 @@ reasons behind them, so they don't get relitigated or silently reversed.
 
 | Path | What it holds |
 |---|---|
-| `docs/roadmap.md` | **Start here.** Milestones, status, known issues, open decisions |
+| `docs/roadmap.md` | **Start here.** Milestones and status |
 | `docs/milestones/` | One file per milestone, e.g. `m1-terrains.md`. Created when it starts |
 | `docs/paper_notes.md` | Prior work and what it leaves open |
 | `src/dream.py` | Dreams and the weirdness dial |
 | `src/sleep.py` | A night for a trained walker, in any condition |
+| `src/sweep.py` | The main experiment, M6. Restartable |
 | `src/show_dream.py` | Video of dreams at four dial settings, no physics |
 | `src/terrain.py` | Seed to terrain and goal, train/test split |
 | `src/env.py` | One level as a task (`Env`), and many at once for training (`VecEnv`) |
@@ -93,7 +94,8 @@ asks the same question on ProcGen. Full breakdown in `docs/paper_notes.md`.
   joints. Fly/rodent/hand models were considered and rejected: overexposed,
   and biological fidelity is irrelevant to the question.
 - **A level is a terrain plus its goal, both fixed by one seed**, so training levels
-  can be memorized. Terrain comes in four biomes, not a maze: a maze tests route
+  can be memorized. M5 and M6 train on 4 levels, where
+  M3 found the largest gap. Terrain comes in four biomes, not a maze: a maze tests route
   finding. Use training sets of four or more, so every biome is in them.
 - **Everything a night compares starts from the same walker and makes the same number of
   updates.** The controls are staying awake, plain replay and random starts.

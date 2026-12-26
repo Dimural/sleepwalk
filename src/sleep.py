@@ -1,6 +1,6 @@
 """Give a trained walker a night of sleep and see how it copes with unseen levels.
 
-python src/sleep.py runs/gap_levels8_run0 --levels 8 --condition dream --w 0.4
+python src/sleep.py runs/gap_levels4_run0 --levels 4 --condition dream --w 0.4
 
 Every condition starts from the same walker and makes the same number of updates:
   awake         more real practice on the same training levels
@@ -54,25 +54,33 @@ def night(folder, levels, condition, w=0.0, steps=NIGHT, seed=0, n=512, weird=WE
     return policy, updates
 
 
+def night_name(condition, w):
+    return f"night_{condition}" + (f"_w{w:g}" if condition == "dream" else "")
+
+
+def sleep(folder, levels, condition, w=0.0, steps=NIGHT, prepared=None):
+    """One night, scored before and after, saved in the walker's folder."""
+    began = time.time()
+    exams = Exam(split(levels)[0], 512), Exam(split()[1], 1000)
+    before = [float(exam(load(folder).act)) for exam in exams]
+    policy, updates = night(folder, levels, condition, w, steps, prepared=prepared)
+    after = [float(exam(policy.act)) for exam in exams]
+    out = os.path.join(folder, night_name(condition, w))
+    os.makedirs(out, exist_ok=True)
+    torch.save(policy.state_dict(), os.path.join(out, "policy.pt"))
+    result = dict(condition=condition, w=w, updates=updates, train_before=before[0], unseen_before=before[1],
+                  train=after[0], unseen=after[1], minutes=round((time.time() - began) / 60, 1))
+    with open(os.path.join(out, "result.json"), "w") as f:  # last, so it marks a finished night
+        json.dump(result, f, indent=1)
+    return result
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("folder")
-    ap.add_argument("--levels", type=int, default=8)
+    ap.add_argument("--levels", type=int, default=4)
     ap.add_argument("--condition", choices=("awake", "dream", "random_start"), default="dream")
     ap.add_argument("--w", type=float, default=0.0)
     ap.add_argument("--steps", type=float, default=NIGHT)
     a = ap.parse_args()
-    began = time.time()
-    exams = Exam(split(a.levels)[0], 512), Exam(split()[1], 1000)
-    before = [exam(load(a.folder).act) for exam in exams]
-    policy, updates = night(a.folder, a.levels, a.condition, a.w, int(a.steps))
-    after = [exam(policy.act) for exam in exams]
-    name = f"night_{a.condition}" + (f"_w{a.w:g}" if a.condition == "dream" else "")
-    out = os.path.join(a.folder, name)
-    os.makedirs(out, exist_ok=True)
-    torch.save(policy.state_dict(), os.path.join(out, "policy.pt"))
-    result = dict(condition=a.condition, w=a.w, updates=updates, train_before=before[0], unseen_before=before[1],
-                  train=after[0], unseen=after[1], minutes=round((time.time() - began) / 60, 1))
-    with open(os.path.join(out, "result.json"), "w") as f:
-        json.dump(result, f, indent=1)
-    print(result)
+    print(sleep(a.folder, a.levels, a.condition, a.w, int(a.steps)))
