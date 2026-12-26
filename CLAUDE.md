@@ -87,6 +87,8 @@ asks the same question on ProcGen. Full breakdown in `docs/paper_notes.md`.
   test on many unseen ones. OpenAI found substantial overfitting below ~4000
   ProcGen levels. We starve the agent on purpose so there's a gap to close.
 - **Metric is the generalization gap**: train reward − held-out reward.
+  Always report held-out reward beside it: a night that ruins the walker everywhere
+  also shrinks the gap (seen in the M5 pilot).
 - **Original creature, not a published body.** `assets/creature.xml`, 11 actuated
   joints. Fly/rodent/hand models were considered and rejected: overexposed,
   and biological fidelity is irrelevant to the question.

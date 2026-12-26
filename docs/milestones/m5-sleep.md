@@ -1,6 +1,6 @@
 # M5 Sleep phase
 
-**Status: built and tested. Waiting for the M3 walkers to choose the number of levels.**
+**Status: done.** The sweep (M6) waits for M3 to choose the number of levels.
 
 ## Major goals
 
@@ -40,8 +40,26 @@ win it is in spite of this.
 
 - [x] `DreamEnv`, four weird events, controls, tests
 - [x] Dream video
-- [ ] Pilot: one walker, a few conditions, to catch problems before the sweep
+- [x] Pilot: one walker, a few conditions, to catch problems before the sweep
 
 ## Done when
 
 - One run of each condition finishes and a test shows equal updates (test passes).
+
+## Pilot (one walker, so a check of the machinery and not a finding)
+
+`walk_levels8_run0`, 7,320 updates in every night. Success at 1.5 m:
+
+| Night | Training levels | Unseen levels | Gap |
+|---|---|---|---|
+| none (day only) | 98.2% | 88.3% | 9.9 |
+| awake | 99.0% | 82.0% | 17.0 |
+| dream, w = 0 | 97.9% | 84.0% | 13.9 |
+| dream, w = 0.4 | 89.3% | 82.6% | 6.7 |
+| dream, w = 1 | 78.3% | 70.2% | 8.1 |
+| random start | 93.6% | 77.5% | 16.1 |
+
+- Every night lowered the unseen score, including staying awake.
+- **The gap alone can mislead.** Weird dreams have the smallest gap here only because
+  they made the walker worse on its own levels. M6 must report unseen success beside
+  the gap, and count a condition as helping only if unseen success goes up.
